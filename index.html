@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda de ejercicios · Postura, cuello y mentón</title>
+  <meta name="description" content="Catálogo personal de ejercicios con mapa muscular y filtros por equipo y objetivo. Enfocado en postura, cuello adelantado y definición del mentón.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <p class="eyebrow">Agenda de ejercicios</p>
+        <h1>Postura, cuello y mentón</h1>
+      </div>
+      <p class="top-nota">Toca un músculo o combina filtros. Las series las armas tú.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="panel" aria-label="Filtros">
+      <section class="bloque bloque-mapa">
+        <div class="bloque-head">
+          <h2>Músculos</h2>
+          <div class="vista-toggle" role="group" aria-label="Vista del cuerpo">
+            <button class="vista-btn" id="vista-frente" type="button" data-vista="frente">Frente</button>
+            <button class="vista-btn" id="vista-espalda" type="button" data-vista="espalda">Espalda</button>
+          </div>
+        </div>
+        <div id="mapa" class="mapa"></div>
+        <p id="mapa-aviso" class="mapa-aviso" aria-live="polite"></p>
+        <div id="f-musculos" class="chips chips-musculos"></div>
+      </section>
+
+      <section class="bloque">
+        <h2>Equipo</h2>
+        <div id="f-equipo" class="chips"></div>
+      </section>
+
+      <section class="bloque">
+        <h2>Objetivo</h2>
+        <div id="f-objetivo" class="chips"></div>
+      </section>
+    </aside>
+
+    <section class="resultados" aria-labelledby="conteo">
+      <div class="barra">
+        <label class="buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="buscar" type="search" placeholder="Buscar ejercicio o músculo" autocomplete="off">
+        </label>
+        <p id="conteo" class="conteo"></p>
+        <button id="limpiar" class="limpiar" type="button" hidden>Limpiar filtros</button>
+      </div>
+
+      <ul id="lista" class="grid"></ul>
+      <p id="vacio" class="vacio" hidden>Ningún ejercicio coincide con esa combinación. Prueba quitando un filtro.</p>
+
+      <aside class="nota">
+        <strong>Sobre la papada.</strong> Los ejercicios faciales tonifican y mejoran la postura del cuello, lo que cambia mucho
+        cómo se ve el perfil, pero no queman grasa en un punto específico. Para reducirla también cuenta el porcentaje de grasa corporal general.
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="detalle" class="detalle" aria-labelledby="detalle-titulo">
+    <button id="cerrar" class="cerrar" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="detalle-contenido" class="detalle-contenido"></div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/body.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
