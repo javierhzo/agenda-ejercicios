@@ -60,7 +60,7 @@ const EJERCICIOS = [
       "Mantén 5–10 segundos y regresa."
     ],
     tip: "Hazlo despacio; si sientes molestia en la nuca, reduce el ángulo.",
-    gif: "gifs/beso-al-techo.gif"
+    gif: null
   },
   {
     id: "mewing",
@@ -253,7 +253,7 @@ const EJERCICIOS = [
       "Sientes estirar la nuca; mantén 3–5 segundos y suelta."
     ],
     tip: "No bajes la cabeza: el movimiento es horizontal, como un cajón que se cierra.",
-    gif: "gifs/chin-tuck.gif"
+    gif: null
   },
   {
     id: "chin-tuck-pared",
@@ -382,7 +382,7 @@ const EJERCICIOS = [
       "Sube los brazos a \"Y\" deslizando, sin despegarlos, y regresa."
     ],
     tip: "Si la zona lumbar se arquea, da un paso adelante con los pies.",
-    gif: "gifs/wall-angels.gif"
+    gif: null
   },
   {
     id: "ytw",
