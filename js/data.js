@@ -15,7 +15,7 @@ const MUSCULOS = {
   "core":                { nombre: "Core",                   detalle: "Abdomen y transverso",                   vista: "frente" },
   "cuello-posterior":    { nombre: "Cuello posterior",       detalle: "Extensores cervicales y suboccipitales", vista: "espalda" },
   "trapecio-superior":   { nombre: "Trapecio superior",      detalle: "Trapecio superior y elevador de la escápula", vista: "espalda" },
-  "romboides":           { nombre: "Trapecio medio y romboides", detalle: "Retractores de la escápula",         vista: "espalda" },
+  "romboides":           { nombre: "Romboides",              detalle: "Romboides y trapecio medio (retractores de la escápula)",         vista: "espalda" },
   "trapecio-inferior":   { nombre: "Trapecio inferior",      detalle: "Depresores de la escápula",              vista: "espalda" },
   "deltoides-posterior": { nombre: "Deltoides posterior",    detalle: "Hombro trasero y rotadores externos",    vista: "espalda" },
   "dorsal":              { nombre: "Dorsal ancho",           detalle: "Espalda media y lateral",                vista: "espalda" },

@@ -74,19 +74,14 @@ h1 {
    ========================================================= */
 .layout {
   display: grid;
-  grid-template-columns: 330px 1fr;
+  grid-template-columns: 360px 1fr;
   gap: 28px;
   align-items: start;
   padding-bottom: 60px;
 }
 
 .panel {
-  position: sticky; top: 16px;
   display: grid; gap: 14px;
-  max-height: calc(100vh - 32px);
-  overflow: auto;
-  scrollbar-width: thin;
-  padding-right: 4px;
 }
 .bloque {
   background: var(--surface);
@@ -99,6 +94,12 @@ h1 {
   font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
   color: var(--ink-2); margin-bottom: 12px;
 }
+.bloque-mapa { display: grid; grid-template-columns: 128px 1fr; column-gap: 14px; }
+.bloque-mapa .bloque-head { grid-column: 1 / -1; }
+.bloque-mapa .mapa { grid-row: 2 / span 2; align-self: start; }
+.bloque-mapa .mapa-aviso { grid-column: 2; text-align: left; margin: 8px 0 6px; min-height: 0; }
+.bloque-mapa .chips-musculos { grid-column: 2; align-content: start; }
+.bloque-mapa .chips-musculos .chip { font-size: 12.5px; padding: 5px 7px 5px 10px; }
 .bloque-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .bloque-head h2 { margin: 0; }
 
@@ -115,7 +116,7 @@ h1 {
    Mapa corporal
    ========================================================= */
 .mapa { display: grid; place-items: center; padding: 6px 0 0; }
-.mapa .cuerpo { width: 100%; max-width: 190px; height: auto; }
+.mapa .cuerpo { width: 100%; max-width: 150px; height: auto; }
 .cuerpo .silueta { fill: var(--body); }
 .cuerpo .linea { stroke: hsl(34 15% 78%); stroke-width: 1.2; fill: none; stroke-dasharray: 2 3; }
 .cuerpo .zona path {
@@ -219,7 +220,7 @@ h1 {
 .media-pendiente .zona path { fill: hsl(32 14% 74%); stroke: transparent; }
 .media-pendiente .zona.is-on path { fill: var(--accent); }
 .media-etiqueta {
-  position: absolute; left: 12px; bottom: 12px;
+  position: absolute; left: 10px; top: 10px;
   font-size: 11px; font-weight: 700; letter-spacing: .04em;
   padding: 4px 9px; border-radius: 999px;
   background: hsl(40 40% 99% / .85);
@@ -303,12 +304,7 @@ h1 {
    ========================================================= */
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
-  .panel { position: static; max-height: none; overflow: visible; padding-right: 0; }
-  .bloque-mapa { display: grid; grid-template-columns: 150px 1fr; column-gap: 18px; }
-  .bloque-mapa .bloque-head { grid-column: 1 / -1; }
-  .bloque-mapa .mapa { grid-row: 2 / span 2; }
-  .bloque-mapa .mapa-aviso { grid-column: 2; text-align: left; margin-top: 8px; }
-  .bloque-mapa .chips-musculos { grid-column: 2; align-content: start; }
+  .bloque-mapa { grid-template-columns: 150px 1fr; column-gap: 18px; }
   .detalle-contenido { grid-template-columns: 1fr; }
   .det-media { min-height: 0; aspect-ratio: 4 / 3; }
 }

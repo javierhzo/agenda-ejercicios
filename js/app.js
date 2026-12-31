@@ -86,7 +86,7 @@ function media(ej, grande = false) {
   return `
     <div class="media-pendiente">
       ${cuerpoSVG(vistaPrincipal(ej), { activos: new Set(ej.musculos) })}
-      <span class="media-etiqueta">${grande ? "GIF en producción" : "GIF pendiente"}</span>
+      <span class="media-etiqueta">GIF pendiente</span>
     </div>`;
 }
 
