@@ -31,7 +31,7 @@ const ZONAS = {
   },
   "flexores-profundos": {
     vista: "frente",
-    centro: ["M94 66 L106 66 L107 84 L93 84 Z"]
+    centro: ["M94 69 L106 69 L107 84 L93 84 Z"]
   },
   "pectoral": {
     vista: "frente",

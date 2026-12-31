@@ -135,7 +135,8 @@ h1 {
    ========================================================= */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
-  display: inline-flex; align-items: center; gap: 7px;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 7px;
+  text-align: left;
   padding: 6px 8px 6px 12px;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -216,7 +217,7 @@ h1 {
 .card-media img, .det-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .media-pendiente { position: absolute; inset: 0; display: grid; place-items: center; }
 .media-pendiente .cuerpo { height: 88%; width: auto; }
-.media-pendiente .silueta { fill: hsl(215 20% 25% / .10); stroke: hsl(215 20% 25% / .22); stroke-width: 1.1; }
+.media-pendiente .silueta { fill: hsl(215 16% 55%); opacity: .22; }
 .media-pendiente .linea { stroke: hsl(215 20% 25% / .16); }
 .media-pendiente .zona path { fill: transparent; stroke: transparent; }
 .media-pendiente .zona.is-on path { fill: var(--accent); stroke: hsl(14 72% 38%); stroke-width: .8; }
