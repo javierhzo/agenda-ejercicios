@@ -28,9 +28,13 @@ const ZONAS = {
     vista: "frente",
     lado: ["M98 96 L98 128 C86 135 66 131 57 118 L59 101 C71 93 86 93 98 96 Z"]
   },
-  "core": {
+  "mandibula": {
     vista: "frente",
-    centro: ["M80 136 L120 136 L122 204 Q100 216 78 204 Z"]
+    lado: ["M80 34 Q79 50 87 58 L90 52 Q84 46 84 34 Z"]
+  },
+  "lengua": {
+    vista: "frente",
+    centro: ["M93 46 Q100 42 107 46 Q100 51 93 46 Z"]
   },
   "cuello-posterior": {
     vista: "espalda",

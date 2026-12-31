@@ -12,7 +12,8 @@ const MUSCULOS = {
   "papada":              { nombre: "Papada y mentón",        detalle: "Suprahioideos y platisma",               vista: "frente" },
   "cuello-anterior":     { nombre: "Cuello anterior",        detalle: "Flexores cervicales profundos y ECM",    vista: "frente" },
   "pectoral":            { nombre: "Pectoral",               detalle: "Pectoral mayor y menor",                 vista: "frente" },
-  "core":                { nombre: "Core",                   detalle: "Abdomen y transverso",                   vista: "frente" },
+  "mandibula":           { nombre: "Mandíbula",              detalle: "Maseteros y línea mandibular",           vista: "frente" },
+  "lengua":              { nombre: "Lengua y suelo de boca", detalle: "Musculatura de la lengua, milohioideo",  vista: "frente" },
   "cuello-posterior":    { nombre: "Cuello posterior",       detalle: "Extensores cervicales y suboccipitales", vista: "espalda" },
   "trapecio-superior":   { nombre: "Trapecio superior",      detalle: "Trapecio superior y elevador de la escápula", vista: "espalda" },
   "romboides":           { nombre: "Romboides",              detalle: "Romboides y trapecio medio (retractores de la escápula)",         vista: "espalda" },
@@ -44,6 +45,199 @@ const OBJETIVOS = {
 const NIVELES = { 1: "Básico", 2: "Intermedio", 3: "Avanzado" };
 
 const EJERCICIOS = [
+  /* ---------------- PAPADA Y MENTÓN ---------------- */
+  {
+    id: "beso-al-techo",
+    nombre: "Beso al techo",
+    musculos: ["papada", "cuello-anterior"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion"],
+    nivel: 1,
+    resumen: "Estira y activa el platisma y la zona bajo el mentón.",
+    pasos: [
+      "Sentado derecho, inclina la cabeza hacia atrás mirando al techo.",
+      "Frunce los labios como para dar un beso hacia arriba.",
+      "Mantén 5–10 segundos y regresa."
+    ],
+    tip: "Hazlo despacio; si sientes molestia en la nuca, reduce el ángulo.",
+    gif: "gifs/beso-al-techo.gif"
+  },
+  {
+    id: "mewing",
+    nombre: "Mewing (postura correcta de lengua)",
+    musculos: ["lengua", "papada"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion", "postura"],
+    nivel: 1,
+    resumen: "La base de todo: la lengua completa descansando en el paladar.",
+    pasos: [
+      "Labios cerrados, dientes apenas en contacto, respira por la nariz.",
+      "Coloca TODA la lengua en el paladar, incluida la parte de atrás (di \"ng\" para encontrarla).",
+      "Mantén una presión suave y constante; practícalo varias veces al día hasta que sea automático."
+    ],
+    tip: "Presión suave, no fuerza. El \"hard mewing\" (empujar fuerte) puede sobrecargar la mandíbula.",
+    gif: null
+  },
+  {
+    id: "deglucion-correcta",
+    nombre: "Tragar con la lengua arriba",
+    musculos: ["lengua", "papada"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion", "postura"],
+    nivel: 1,
+    resumen: "Reeduca la forma de tragar para mantener el mewing todo el día.",
+    pasos: [
+      "Toma un sorbo pequeño de agua.",
+      "Con los dientes juntos, sube la lengua al paladar y empuja el agua hacia atrás.",
+      "Traga sin mover labios ni mejillas. Repite 10 veces."
+    ],
+    tip: "Si se te fruncen los labios o las mejillas, el trabajo lo está haciendo la cara y no la lengua.",
+    gif: null
+  },
+  {
+    id: "mewing-chin-tuck",
+    nombre: "Mewing + chin tuck",
+    musculos: ["lengua", "papada", "cuello-anterior"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion", "postura"],
+    nivel: 1,
+    resumen: "Combina la postura de lengua con la retracción del cuello.",
+    pasos: [
+      "Activa el mewing: lengua completa en el paladar.",
+      "Sin soltar la lengua, lleva la barbilla hacia atrás en línea recta.",
+      "Mantén 10 segundos sintiendo la tensión bajo el mentón."
+    ],
+    tip: "Es la versión \"de escritorio\": hazla cada vez que te descubras con el cuello adelante.",
+    gif: null
+  },
+  {
+    id: "protrusion-mandibular",
+    nombre: "Protrusión mandibular mirando arriba",
+    musculos: ["papada", "mandibula", "cuello-anterior"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion"],
+    nivel: 1,
+    resumen: "Lleva la mandíbula inferior al frente para trabajar toda la línea del mentón.",
+    pasos: [
+      "Inclina la cabeza hacia atrás mirando al techo.",
+      "Empuja la mandíbula inferior hacia adelante, dientes de abajo por delante de los de arriba.",
+      "Mantén 10 segundos sintiendo el estiramiento bajo la barbilla y relaja."
+    ],
+    tip: "Movimiento lento; si sientes chasquidos o dolor en la articulación, omítelo.",
+    gif: null
+  },
+  {
+    id: "vocales-o-e",
+    nombre: "Vocales O – E exageradas",
+    musculos: ["papada", "mandibula"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion"],
+    nivel: 1,
+    resumen: "Gestos amplios que activan el platisma y la zona de la boca.",
+    pasos: [
+      "Cuello derecho, mirada al frente.",
+      "Di \"O\" exagerada, labios redondos hacia afuera.",
+      "Cambia a \"E\" exagerada, mostrando los dientes y tensando el cuello. Alterna 10–15 veces."
+    ],
+    tip: "En la \"E\" deberías ver cómo se marcan los cordones del cuello (platisma).",
+    gif: null
+  },
+  {
+    id: "estiramiento-platisma",
+    nombre: "Estiramiento de platisma",
+    musculos: ["papada", "cuello-anterior"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion", "movilidad"],
+    nivel: 1,
+    resumen: "Estira y tonifica el músculo delgado que cubre el frente del cuello.",
+    pasos: [
+      "Mira hacia arriba en diagonal, hacia una esquina del techo.",
+      "Saca el labio inferior hacia afuera y baja las comisuras de la boca.",
+      "Mantén 10 segundos y cambia de lado."
+    ],
+    tip: "Hombros abajo y relajados durante todo el estiramiento.",
+    gif: null
+  },
+  {
+    id: "neck-curl",
+    nombre: "Neck curl acostado",
+    musculos: ["cuello-anterior", "papada"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion", "hipertrofia"],
+    nivel: 2,
+    resumen: "Flexión de cuello completa para fortalecer el frente del cuello.",
+    pasos: [
+      "Acostado boca arriba en una banca o cama con la cabeza fuera del borde.",
+      "Mete la barbilla primero y luego lleva el mentón hacia el pecho.",
+      "Baja lento hasta la posición neutra (no dejes caer la cabeza)."
+    ],
+    tip: "Empieza con 10–15 repeticiones sin peso; el cuello progresa poco a poco.",
+    gif: null
+  },
+  {
+    id: "masticacion-firme",
+    nombre: "Masticación de chicle firme",
+    musculos: ["mandibula"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion", "hipertrofia"],
+    nivel: 1,
+    resumen: "Trabaja los maseteros, que dan anchura a la línea mandibular.",
+    pasos: [
+      "Usa un chicle firme sin azúcar o de \"mastic\".",
+      "Mastica alternando lados, con la lengua arriba y labios cerrados.",
+      "Sesiones de 10–20 minutos, no todo el día."
+    ],
+    tip: "Si tienes molestias en la ATM (articulación de la mandíbula), sáltate este.",
+    gif: null
+  },
+  {
+    id: "lengua-afuera",
+    nombre: "Lengua al techo",
+    musculos: ["papada", "cuello-anterior"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion"],
+    nivel: 1,
+    resumen: "Estira la zona submentoniana de forma intensa.",
+    pasos: [
+      "Mira hacia el techo.",
+      "Saca la lengua estirándola hacia arriba, hacia la nariz.",
+      "Mantén 10 segundos y relaja."
+    ],
+    tip: "Sentirás todo el frente del cuello trabajar.",
+    gif: null
+  },
+  {
+    id: "apertura-resistida",
+    nombre: "Apertura de boca con resistencia",
+    musculos: ["papada"],
+    equipo: ["ninguno"],
+    objetivo: ["definicion"],
+    nivel: 1,
+    resumen: "Los puños resisten mientras abres la boca: trabajo directo de suprahioideos.",
+    pasos: [
+      "Coloca los puños debajo del mentón.",
+      "Intenta abrir la boca lentamente mientras los puños empujan hacia arriba.",
+      "Mantén la tensión 5 segundos, relaja y repite."
+    ],
+    tip: "Sin dolor en la mandíbula; si truena o duele, omítelo.",
+    gif: null
+  },
+  {
+    id: "pelota-menton",
+    nombre: "Pelota bajo el mentón",
+    musculos: ["papada", "cuello-anterior"],
+    equipo: ["pelota"],
+    objetivo: ["definicion"],
+    nivel: 1,
+    resumen: "Aprieta una pelota pequeña con la barbilla contra el pecho.",
+    pasos: [
+      "Pon una pelota de 9–12 cm entre el mentón y el pecho.",
+      "Aprieta la pelota bajando la barbilla.",
+      "Haz pulsos o mantén 10 segundos."
+    ],
+    tip: "Una pelota de tenis o anti-estrés funciona.",
+    gif: null
+  },
   /* ---------------- CUELLO ADELANTADO ---------------- */
   {
     id: "chin-tuck",
@@ -59,7 +253,7 @@ const EJERCICIOS = [
       "Sientes estirar la nuca; mantén 3–5 segundos y suelta."
     ],
     tip: "No bajes la cabeza: el movimiento es horizontal, como un cajón que se cierra.",
-    gif: null
+    gif: "gifs/chin-tuck.gif"
   },
   {
     id: "chin-tuck-pared",
@@ -141,7 +335,38 @@ const EJERCICIOS = [
     tip: "Gira un poco la nariz hacia la axila para estirar el elevador de la escápula.",
     gif: null
   },
-
+  {
+    id: "chin-tuck-cuadrupedia",
+    nombre: "Chin tuck en cuatro puntos",
+    musculos: ["cuello-anterior", "cuello-posterior"],
+    equipo: ["ninguno"],
+    objetivo: ["postura"],
+    nivel: 1,
+    resumen: "La gravedad agrega resistencia a la retracción del cuello.",
+    pasos: [
+      "En cuatro puntos, cuello alineado con la espalda, mirada al piso.",
+      "Deja caer suavemente la cabeza y luego súbela metiendo la barbilla hasta alinear.",
+      "Mantén 5 segundos con la nuca larga."
+    ],
+    tip: "La nuca nunca sube más allá de la línea de la espalda.",
+    gif: null
+  },
+  {
+    id: "liberacion-suboccipital",
+    nombre: "Liberación suboccipital con pelotas",
+    musculos: ["cuello-posterior"],
+    equipo: ["pelota"],
+    objetivo: ["movilidad"],
+    nivel: 1,
+    resumen: "Afloja la base del cráneo, que se tensa con la cabeza adelantada.",
+    pasos: [
+      "Une dos pelotas de tenis con cinta (o en un calcetín).",
+      "Acuéstate y colócalas en la base del cráneo, una a cada lado.",
+      "Relájate 1–2 minutos haciendo pequeños \"sí\" con la cabeza."
+    ],
+    tip: "Debe sentirse como alivio, no como dolor punzante.",
+    gif: null
+  },
   /* ---------------- ESPALDA ALTA / HOMBROS ---------------- */
   {
     id: "wall-angels",
@@ -157,7 +382,7 @@ const EJERCICIOS = [
       "Sube los brazos a \"Y\" deslizando, sin despegarlos, y regresa."
     ],
     tip: "Si la zona lumbar se arquea, da un paso adelante con los pies.",
-    gif: null
+    gif: "gifs/wall-angels.gif"
   },
   {
     id: "ytw",
@@ -271,7 +496,38 @@ const EJERCICIOS = [
     tip: "Más vertical = más fácil. Más horizontal = más difícil.",
     gif: null
   },
-
+  {
+    id: "reverse-fly",
+    nombre: "Pájaros con mancuernas",
+    musculos: ["deltoides-posterior", "romboides", "trapecio-inferior"],
+    equipo: ["mancuernas"],
+    objetivo: ["hipertrofia", "postura"],
+    nivel: 2,
+    resumen: "Aperturas inclinadas para el hombro trasero y la espalda alta.",
+    pasos: [
+      "Inclina el torso casi paralelo al piso, espalda plana, mancuernas colgando.",
+      "Abre los brazos hacia los lados con codos ligeramente flexionados.",
+      "Junta escápulas arriba y baja lento."
+    ],
+    tip: "Peso ligero; si balanceas el cuerpo, baja el peso.",
+    gif: null
+  },
+  {
+    id: "remo-banda",
+    nombre: "Remo sentado con banda",
+    musculos: ["romboides", "dorsal", "deltoides-posterior"],
+    equipo: ["banda"],
+    objetivo: ["postura", "hipertrofia"],
+    nivel: 1,
+    resumen: "El remo más práctico para hacer en casa.",
+    pasos: [
+      "Sentado con piernas estiradas, banda alrededor de los pies.",
+      "Jala los extremos hacia el abdomen, codos pegados al cuerpo.",
+      "Pecho arriba y escápulas juntas al final; regresa controlando."
+    ],
+    tip: "Mantén la barbilla metida: no adelantes la cabeza al jalar.",
+    gif: null
+  },
   /* ---------------- MOVILIDAD TORÁCICA ---------------- */
   {
     id: "estiramiento-pectoral",
@@ -306,117 +562,19 @@ const EJERCICIOS = [
     gif: null
   },
   {
-    id: "gato-camello",
-    nombre: "Gato-camello",
-    musculos: ["erectores", "core"],
+    id: "libro-abierto",
+    nombre: "Libro abierto (rotación torácica)",
+    musculos: ["pectoral", "erectores"],
     equipo: ["ninguno"],
-    objetivo: ["movilidad"],
+    objetivo: ["movilidad", "postura"],
     nivel: 1,
-    resumen: "Moviliza toda la columna, vértebra por vértebra.",
+    resumen: "Abre el pecho y devuelve la rotación a la espalda alta.",
     pasos: [
-      "En cuatro puntos, manos bajo hombros y rodillas bajo cadera.",
-      "Exhala redondeando la espalda y metiendo la barbilla.",
-      "Inhala arqueando y abriendo el pecho. Movimiento lento."
+      "Acostado de lado, rodillas flexionadas a 90°, brazos juntos al frente.",
+      "Abre el brazo de arriba hacia el otro lado siguiéndolo con la mirada.",
+      "Mantén 3 segundos y regresa. 8–10 por lado."
     ],
-    tip: "Muy bueno como calentamiento antes de los demás.",
-    gif: null
-  },
-  {
-    id: "dead-bug",
-    nombre: "Dead bug",
-    musculos: ["core"],
-    equipo: ["ninguno"],
-    objetivo: ["postura", "definicion"],
-    nivel: 1,
-    resumen: "Un core fuerte sostiene la columna derecha sentado.",
-    pasos: [
-      "Boca arriba, brazos al techo y rodillas a 90°.",
-      "Baja brazo derecho y pierna izquierda pegando la zona lumbar al piso.",
-      "Regresa y alterna lados."
-    ],
-    tip: "Si la espalda baja se despega, acorta el rango.",
-    gif: null
-  },
-
-  /* ---------------- PAPADA Y MENTÓN ---------------- */
-  {
-    id: "beso-al-techo",
-    nombre: "Beso al techo",
-    musculos: ["papada", "cuello-anterior"],
-    equipo: ["ninguno"],
-    objetivo: ["definicion"],
-    nivel: 1,
-    resumen: "Estira y activa el platisma y la zona bajo el mentón.",
-    pasos: [
-      "Sentado derecho, inclina la cabeza hacia atrás mirando al techo.",
-      "Frunce los labios como para dar un beso hacia arriba.",
-      "Mantén 5–10 segundos y regresa."
-    ],
-    tip: "Hazlo despacio; si sientes molestia en la nuca, reduce el ángulo.",
-    gif: null
-  },
-  {
-    id: "lengua-al-paladar",
-    nombre: "Lengua al paladar",
-    musculos: ["papada"],
-    equipo: ["ninguno"],
-    objetivo: ["definicion", "postura"],
-    nivel: 1,
-    resumen: "Activa los suprahioideos y ayuda a la posición de reposo de la lengua.",
-    pasos: [
-      "Labios cerrados y dientes ligeramente juntos.",
-      "Presiona toda la lengua (no solo la punta) contra el paladar.",
-      "Mantén 10 segundos sintiendo la tensión bajo el mentón."
-    ],
-    tip: "Combínalo con un chin tuck para sentirlo más.",
-    gif: null
-  },
-  {
-    id: "lengua-afuera",
-    nombre: "Lengua al techo",
-    musculos: ["papada", "cuello-anterior"],
-    equipo: ["ninguno"],
-    objetivo: ["definicion"],
-    nivel: 1,
-    resumen: "Estira la zona submentoniana de forma intensa.",
-    pasos: [
-      "Mira hacia el techo.",
-      "Saca la lengua estirándola hacia arriba, hacia la nariz.",
-      "Mantén 10 segundos y relaja."
-    ],
-    tip: "Sentirás todo el frente del cuello trabajar.",
-    gif: null
-  },
-  {
-    id: "apertura-resistida",
-    nombre: "Apertura de boca con resistencia",
-    musculos: ["papada"],
-    equipo: ["ninguno"],
-    objetivo: ["definicion"],
-    nivel: 1,
-    resumen: "Los puños resisten mientras abres la boca: trabajo directo de suprahioideos.",
-    pasos: [
-      "Coloca los puños debajo del mentón.",
-      "Intenta abrir la boca lentamente mientras los puños empujan hacia arriba.",
-      "Mantén la tensión 5 segundos, relaja y repite."
-    ],
-    tip: "Sin dolor en la mandíbula; si truena o duele, omítelo.",
-    gif: null
-  },
-  {
-    id: "pelota-menton",
-    nombre: "Pelota bajo el mentón",
-    musculos: ["papada", "cuello-anterior"],
-    equipo: ["pelota"],
-    objetivo: ["definicion"],
-    nivel: 1,
-    resumen: "Aprieta una pelota pequeña con la barbilla contra el pecho.",
-    pasos: [
-      "Pon una pelota de 9–12 cm entre el mentón y el pecho.",
-      "Aprieta la pelota bajando la barbilla.",
-      "Haz pulsos o mantén 10 segundos."
-    ],
-    tip: "Una pelota de tenis o anti-estrés funciona.",
+    tip: "Las rodillas no se separan: la rotación viene de la espalda alta.",
     gif: null
   }
 ];
