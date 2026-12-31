@@ -74,19 +74,16 @@ function filtrar(ignorar = null) {
 }
 
 /* ---------- Tarjetas ---------- */
-function vistaPrincipal(ej) {
-  const f = ej.musculos.filter(m => MUSCULOS[m].vista === "frente").length;
-  return f >= ej.musculos.length - f ? "frente" : "espalda";
-}
-
-function media(ej, grande = false) {
+function media(ej) {
   if (ej.gif) {
     return `<img src="${ej.gif}" alt="Demostración: ${ej.nombre}" loading="lazy" decoding="async">`;
   }
+  const principal = ej.musculos[0];
+  const vista = MUSCULOS[principal].vista;
   return `
     <div class="media-pendiente">
-      ${cuerpoSVG(vistaPrincipal(ej), { activos: new Set(ej.musculos) })}
-      <span class="media-etiqueta">GIF pendiente</span>
+      ${cuerpoSVG(vista, { activos: new Set([principal]) })}
+      <span class="media-etiqueta">${MUSCULOS[principal].nombre}</span>
     </div>`;
 }
 
@@ -129,9 +126,10 @@ function render() {
 function abrirDetalle(id) {
   const ej = EJERCICIOS.find(e => e.id === id);
   if (!ej) return;
+  const [principal, ...apoyo] = ej.musculos;
   const d = $("#detalle");
   $("#detalle-contenido").innerHTML = `
-    <div class="det-media">${media(ej, true)}</div>
+    <div class="det-media">${media(ej)}</div>
     <div class="det-info">
       <p class="det-nivel">${NIVELES[ej.nivel]}</p>
       <h2 id="detalle-titulo">${ej.nombre}</h2>
@@ -140,7 +138,8 @@ function abrirDetalle(id) {
       <ol class="det-pasos">${ej.pasos.map(p => `<li>${p}</li>`).join("")}</ol>
       <p class="det-tip"><strong>Tip.</strong> ${ej.tip}</p>
       <dl class="det-meta">
-        <div><dt>Músculos</dt><dd>${ej.musculos.map(m => `<span title="${MUSCULOS[m].detalle}">${MUSCULOS[m].nombre}</span>`).join(", ")}</dd></div>
+        <div><dt>Principal</dt><dd><strong title="${MUSCULOS[principal].detalle}">${MUSCULOS[principal].nombre}</strong> — ${MUSCULOS[principal].detalle}</dd></div>
+        ${apoyo.length ? `<div><dt>Apoyo</dt><dd>${apoyo.map(m => `<span title="${MUSCULOS[m].detalle}">${MUSCULOS[m].nombre}</span>`).join(", ")}</dd></div>` : ""}
         <div><dt>Equipo</dt><dd>${ej.equipo.map(e => EQUIPO[e]).join(" o ")}</dd></div>
         <div><dt>Objetivo</dt><dd>${ej.objetivo.map(o => OBJETIVOS[o]).join(", ")}</dd></div>
       </dl>

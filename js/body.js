@@ -16,33 +16,44 @@ const SILUETA = `
 
 // zona: { vista, centro: [paths sin reflejo], lado: [paths a reflejar] }
 const ZONAS = {
+  /* ---------------- FRENTE ---------------- */
+  "lengua": {
+    vista: "frente",
+    centro: ["M92 45 Q100 39 108 45 Q100 51 92 45 Z"]
+  },
   "papada": {
     vista: "frente",
-    centro: ["M82 50 Q100 72 118 50 L116 62 Q100 82 84 62 Z"]
+    centro: ["M84 53 Q100 66 116 53 L113 62 Q100 73 87 62 Z"]
   },
-  "cuello-anterior": {
+  "platisma": {
     vista: "frente",
-    lado: ["M86 64 L93 66 L99 84 L90 84 Z"]
+    lado: ["M85 63 L92 66 L91 84 L82 86 Z"]
+  },
+  "flexores-profundos": {
+    vista: "frente",
+    centro: ["M94 66 L106 66 L107 84 L93 84 Z"]
   },
   "pectoral": {
     vista: "frente",
-    lado: ["M98 96 L98 128 C86 135 66 131 57 118 L59 101 C71 93 86 93 98 96 Z"]
+    lado: ["M98 96 L98 127 C86 134 66 130 57 118 L59 100 C71 93 86 93 98 96 Z"]
   },
-  "mandibula": {
+  "serrato": {
     vista: "frente",
-    lado: ["M80 34 Q79 50 87 58 L90 52 Q84 46 84 34 Z"]
+    lado: ["M57 122 C64 131 73 135 78 136 L74 162 C64 158 56 148 53 135 Z"]
   },
-  "lengua": {
-    vista: "frente",
-    centro: ["M93 46 Q100 42 107 46 Q100 51 93 46 Z"]
-  },
-  "cuello-posterior": {
+
+  /* ---------------- ESPALDA ---------------- */
+  "suboccipitales": {
     vista: "espalda",
-    centro: ["M89 56 L111 56 L113 80 L87 80 Z"]
+    centro: ["M89 53 Q100 57 111 53 L112 65 L88 65 Z"]
   },
   "trapecio-superior": {
     vista: "espalda",
-    lado: ["M87 80 L98 82 L98 96 L60 99 C68 89 78 84 87 80 Z"]
+    lado: ["M88 67 L98 67 L98 96 L60 99 C69 87 80 78 88 67 Z"]
+  },
+  "deltoides-posterior": {
+    vista: "espalda",
+    lado: ["M59 100 C50 100 44 107 44 121 L57 125 L65 105 Z"]
   },
   "romboides": {
     vista: "espalda",
@@ -52,13 +63,9 @@ const ZONAS = {
     vista: "espalda",
     lado: ["M98 130 L98 166 L87 142 L81 127 Z"]
   },
-  "deltoides-posterior": {
-    vista: "espalda",
-    lado: ["M59 100 C50 100 44 107 44 120 L56 124 L63 104 Z"]
-  },
   "dorsal": {
     vista: "espalda",
-    lado: ["M73 106 L79 128 L86 146 L92 178 L74 192 L60 162 L57 126 Z"]
+    lado: ["M73 106 L79 128 L86 146 L90 176 L73 190 L60 160 L58 127 Z"]
   },
   "erectores": {
     vista: "espalda",
@@ -69,16 +76,17 @@ const ZONAS = {
 /**
  * Genera el SVG de una vista.
  * @param {"frente"|"espalda"} vista
- * @param {object} opts { activos: Set, interactivo: bool, compacto: bool }
+ * @param {object} opts { activos: Set, secundario: Set, interactivo: bool }
  */
 function cuerpoSVG(vista, opts = {}) {
   const activos = opts.activos || new Set();
+  const secundario = opts.secundario || new Set();
   const interactivo = !!opts.interactivo;
   let zonas = "";
 
   for (const [id, z] of Object.entries(ZONAS)) {
     if (z.vista !== vista) continue;
-    const on = activos.has(id) ? " is-on" : "";
+    const cls = activos.has(id) ? " is-on" : (secundario.has(id) ? " is-sec" : "");
     const attrs = interactivo
       ? `data-musculo="${id}" tabindex="0" role="button" aria-pressed="${activos.has(id)}" aria-label="${MUSCULOS[id].nombre}"`
       : "";
@@ -86,10 +94,9 @@ function cuerpoSVG(vista, opts = {}) {
       ...(z.centro || []).map(d => `<path d="${d}"/>`),
       ...(z.lado || []).map(d => `<path d="${d}"/><path d="${d}" transform="translate(200 0) scale(-1 1)"/>`)
     ].join("");
-    zonas += `<g class="zona${on}" ${attrs}><title>${MUSCULOS[id].nombre}</title>${paths}</g>`;
+    zonas += `<g class="zona${cls}" ${attrs}><title>${MUSCULOS[id].nombre}</title>${paths}</g>`;
   }
 
-  // Columna (referencia visual en la espalda)
   const columna = vista === "espalda"
     ? `<path class="linea" d="M100 84 L100 236"/>`
     : `<path class="linea" d="M100 98 L100 132"/>`;
